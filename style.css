@@ -1,0 +1,326 @@
+/* 全局重置与基础样式 */
+:root {
+    /* 主题配色：薄荷绿/浅蓝风格 */
+    --primary-color: #55b8a6;   /* 主薄荷绿色 */
+    --primary-light: #e8f5f3; /* 浅底色 */
+    --text-color: #333333;      /* 基础黑色文字 */
+    --text-gray: #888888;       /* 灰文字 */
+    --bg-color: #f7f9f9;        /* 页面大背景色 */
+    --container-bg: #ffffff;    /* 卡片白色背景 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    scroll-behavior: smooth; /* 交互 2: 开启页面平滑滚动 */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --------------- 顶部导航栏 --------------- */
+nav {
+    background-color: var(--container-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* 底部轻微阴影，分界 */
+    position: sticky; /* 页面滑动时，导航栏会自动粘在顶部 */
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    list-style: none; /* 移除列表小圆点 */
+    display: flex;
+    gap: 1.5rem;      /* 链接之间的间距 */
+}
+
+.nav-links a {
+    text-decoration: none; /* 移除下划线 */
+    color: var(--text-color);
+    transition: color 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color); /* 鼠标放上变绿色 */
+}
+
+/* --------------- 主视觉区 (Hero) --------------- */
+.hero-section {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 4rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* --------------- 页面主体内容和卡片提取 --------------- */
+main {
+    max-width: 800px;  /* 让页面在大屏幕上也保持适中宽度 */
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* 所有的主要区块共用这个基础卡片样式 */
+.card {
+    background-color: var(--container-bg);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04); /* 使用柔和的阴影，符合现代极简风 */
+}
+
+/* 卡片里的区域标题 */
+h2 {
+    border-left: 5px solid var(--primary-color);
+    padding-left: 12px;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    font-size: 1.4rem;
+}
+
+/* --------------- 添加任务输入框 --------------- */
+.add-task-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* 空间不够时允许换行 */
+}
+
+.add-task-container input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.add-task-container input[type="date"] {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.add-task-container input:focus,
+.feedback-input-container textarea:focus {
+    border-color: var(--primary-color);
+}
+
+button {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #46a392; /* 深一点的绿色 */
+}
+
+/* --------------- 打卡任务列表 --------------- */
+#task-list {
+    list-style: none;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+}
+
+#task-list li:hover {
+    background-color: var(--primary-light); /* 鼠标移入该行，底色变浅绿 */
+}
+
+#task-list input[type="checkbox"] {
+    margin-right: 15px;
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary-color); /* 改变系统中复选框的默认颜色 */
+    cursor: pointer;
+}
+
+#task-list input[type="checkbox"]:checked ~ .task-content label,
+#task-list input[type="checkbox"]:checked ~ .task-content .task-deadline-badge {
+    text-decoration: line-through; /* 划线 */
+    color: var(--text-gray);       /* 变灰 */
+    opacity: 0.7;
+}
+
+.task-content {
+    flex: 1; 
+    display: flex;
+    flex-wrap: wrap; /* 文字太长换行 */
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.task-content label {
+    cursor: pointer;
+}
+
+.task-deadline-badge {
+    font-size: 0.8rem;
+    background-color: #ffe8e8;
+    color: #e55353;
+    padding: 2px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+/* --------------- 倒计时大号文字区 --------------- */
+.countdown-list-wrapper {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* 空间不够时自动换行堆叠 */
+}
+
+.countdown-item {
+    flex: 1; /* 平分宽度，最多3个刚好充满 */
+    min-width: 180px; 
+    text-align: center;
+    background-color: var(--primary-light);
+    padding: 2.5rem 1rem;
+    border-radius: 8px;
+    border: 1px dashed #d1eaea;
+    position: relative; /* 为了放删除小按钮 */
+    transition: transform 0.3s;
+}
+
+.countdown-item:hover {
+    transform: translateY(-3px); /* 鼠标移上去微微浮起 */
+}
+
+.countdown-item h3 {
+    color: var(--text-gray);
+    margin-bottom: 1rem;
+    font-weight: normal;
+    font-size: 1.05rem;
+}
+
+.delete-cd-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.delete-cd-btn:hover {
+    color: #e55353; /* 鼠标移入变红 */
+}
+
+.days {
+    font-size: 4.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    line-height: 1;    /* 紧凑显示 */
+    margin: 10px 0;
+}
+
+.unit {
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+/* --------------- 留言板区 --------------- */
+.feedback-input-container {
+    margin-bottom: 2rem;
+}
+
+.feedback-input-container textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comment-item {
+    background-color: var(--primary-light);
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.comment-date {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    margin-bottom: 8px;
+}
+
+.comment-text {
+    font-size: 1.05rem;
+    white-space: pre-wrap; /* 保留换行 */
+}
+
+.empty-message {
+    color: var(--text-gray);
+    text-align: center;
+    padding: 1rem;
+}
+
+/* --------------- 底部页脚 --------------- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin-bottom: 5px;
+}

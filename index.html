@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园学习打卡与任务提醒小站</title>
+    <!-- 引入样式文件，统一浅绿/薄荷绿配色 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航区 -->
+    <nav>
+        <div class="logo">学习打卡小站</div>
+        <ul class="nav-links">
+            <li><a href="#hero">首页</a></li>
+            <li><a href="#tasks">今日任务</a></li>
+            <li><a href="#countdown">倒计时</a></li>
+            <li><a href="#feedback">留言区</a></li>
+            <li><a href="#about">使用说明</a></li>
+        </ul>
+    </nav>
+
+    <!-- 主视觉区(Hero) -->
+    <header id="hero" class="hero-section">
+        <h1>校园学习打卡与任务提醒小站</h1>
+        <p>你的极简时间管家，专注每一天的进步。</p>
+    </header>
+
+    <!-- 主体内容区 -->
+    <main>
+        <!-- 今日任务打卡区 (核心模块 1) -->
+        <section id="tasks" class="card">
+            <h2>今日任务</h2>
+            <div class="add-task-container">
+                <input type="text" id="new-task-input" placeholder="输入新的学习任务...">
+                <input type="date" id="new-task-date" title="设置个性化截止日期(选填)">
+                <button id="add-task-btn">添加任务</button>
+            </div>
+            <ul id="task-list">
+                <!-- 列表将由 JavaScript 动态生成渲染 -->
+            </ul>
+        </section>
+
+        <!-- 大考倒计时区 (核心模块 2) -->
+        <section id="countdown" class="card">
+            <h2>重要倒计时</h2>
+            <div class="add-task-container">
+                <input type="text" id="new-cd-name" placeholder="倒计时事件(如:期末考试/计算机二级)">
+                <input type="date" id="new-cd-date" title="选择目标日期">
+                <button id="add-cd-btn">添加倒计时</button>
+            </div>
+            <div class="countdown-list-wrapper" id="countdown-list">
+                <!-- 倒计时卡片将由 JS 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 留言反馈区 (核心模块 3) -->
+        <section id="feedback" class="card">
+            <h2>吐槽与交流留言区</h2>
+            <div class="feedback-input-container">
+                <textarea id="comment-input" rows="3" placeholder="网站有什么需要改进的？或者分享一句激励自己的话..."></textarea>
+                <div style="text-align: right; margin-top: 10px;">
+                    <button id="add-comment-btn">发布留言</button>
+                </div>
+            </div>
+            <div class="comment-list" id="comment-list">
+                <!-- 留言列表也会由 JS 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 使用说明与关于 -->
+        <section id="about" class="card">
+            <h2>使用说明</h2>
+            <p>欢迎使用学习打卡小站！你可以每天在这里勾选今日任务，感受打卡的成就感。</p>
+            <p>💡 提示：本站无需登录，您的打卡数据仅保存在您本机的浏览器中，绝对保护隐私。</p>
+        </section>
+    </main>
+
+    <!-- 底部信息区 -->
+    <footer>
+        <p>&copy; 2026 开发团队：张恒源、蒋彦成、徐上卿、陈晨</p>
+        <p>纯前端学习项目 | 数据仅保存本地</p>
+    </footer>
+
+    <!-- 引入交互脚本 -->
+    <script src="script.js"></script>
+</body>
+</html>
